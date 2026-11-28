@@ -1,0 +1,16 @@
+# Local text and memory: not for publication.
+
+# The game script is copyrighted; users bring their own copy.
+corpus/ZATO-EN.txt
+corpus/ZATO.txt
+corpus/*.pdf
+
+# Local session data.
+memory/
+character-card.json
+
+# Python and OS junk.
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
