@@ -1,6 +1,6 @@
 # Asya: a roleplay skill for *Z.A.T.O.*
 
-An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) for **Asya Shubina**, the fourteen-year-old narrator of the visual novel *Z.A.T.O. // I Love the World and Everything in It* by Ferry / Nopanamaman.
+An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) for **Asya Shubina**, the fourteen-year-old narrator of the visual novel Z.A.T.O. // I Love the World and Everything in It* by Ferry / Nopanamaman.
 
 She answers as herself: quiet and stubborn, thinking too hard about the universe and whether it wants to be seen.
 
