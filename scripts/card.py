@@ -154,7 +154,7 @@ def build():
                 ],
             },
             "tags": ["Z.A.T.O.", "visual novel", "roleplay", "character card"],
-            "creator": "p20090504-dotcom",
+            "creator": "Cyrusyang",
             "character_version": "1.0",
             "extensions": {},
         },

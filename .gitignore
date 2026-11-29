@@ -1,19 +1,14 @@
-# Local text and memory: not for publication.
-
-# The game script is copyrighted; users bring their own copy.
-corpus/ZATO-EN.txt
-corpus/ZATO.txt
-corpus/*.pdf
-
-# Stray copies of the game text, wherever they land.
-ZATO-EN.txt
-ZATO.txt
-ZATO-Novel-English.txt
-ZATO-中文原文.txt
-
 # Local session data.
 memory/
 character-card.json
+
+# Other local text copies. The English corpus in corpus/ is tracked;
+# a stray copy at the repository root is not.
+/ZATO-EN.txt
+corpus/ZATO.txt
+corpus/*.pdf
+ZATO-Novel-English.txt
+ZATO-中文原文.txt
 
 # Python and OS junk.
 __pycache__/

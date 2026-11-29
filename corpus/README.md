@@ -1,10 +1,10 @@
-# Corpus setup
+# Corpus
 
-`ZATO-EN.txt` is not in this repository. The English script is © Ferry / Nopanamaman, so bring your own copy from the game or from a text export you're allowed to use.
+`ZATO-EN.txt` is included in this repository: the English script, one paragraph per line, UTF-8, no page markers. The text is © Ferry / Nopanamaman and is kept here so quote checking and ranked search work out of the box. It is not covered by the project's license.
 
-## The simple route: one paragraph per line
+## Format
 
-Save UTF-8 text as `corpus/ZATO-EN.txt`, with one paragraph per line and no page markers. This is the format of the novel-style export and what the scripts were tested on. Blank lines are fine.
+One paragraph per line. Blank lines are fine.
 
 ```
 The polar night is here again. ...
@@ -36,6 +36,10 @@ That writes:
 ```
 
 Then `python -I scripts/zato.py search corpus/ZATO.txt "some words" --pages 40-60` and `python -I scripts/zato.py page corpus/ZATO.txt 74 75-76` work. If you keep both files, point the skill at the novel-style `ZATO-EN.txt` for quoting and use the paged file only when you need pages. Don't mix lines from two different translations.
+
+## Swapping in your own export
+
+Replace `corpus/ZATO-EN.txt` and keep the same layout: one paragraph per line, UTF-8, no page markers. The scripts read the file named in the command, so a different filename works as long as you pass it.
 
 ## If the corpus is missing
 

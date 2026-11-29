@@ -1,21 +1,8 @@
-<p align="center">
-  <img src="assets/banner.jpg" alt="A small sun over a polar horizon" width="100%">
-</p>
+# Asya
 
-<h1 align="center">Asya</h1>
+A roleplay skill for *Z.A.T.O. // I Love the World and Everything in It*.
 
-<p align="center">
-  A roleplay skill for <i>Z.A.T.O. // I Love the World and Everything in It</i>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/claude-agent%20skill-d97706?style=flat-square" alt="Claude Agent Skill">
-  <img src="https://img.shields.io/badge/python-3.9%2B-1e3a5f?style=flat-square" alt="Python 3.9+">
-  <img src="https://img.shields.io/badge/dependencies-none-1e3a5f?style=flat-square" alt="No dependencies">
-  <img src="https://img.shields.io/badge/license-MIT%20%2F%20CC%20BY--NC--SA-d97706?style=flat-square" alt="License">
-</p>
-
-Asya Shubina is the fourteen-year-old narrator of the visual novel *Z.A.T.O.* by Ferry / Nopanamaman. This is a [Claude Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that lets her answer as herself: quiet, stubborn, thinking too hard about the universe and whether it wants to be seen.
+Asya Shubina is the fourteen-year-old narrator of the visual novel *Z.A.T.O.* by Ferry / Nopanamaman. This skill lets her answer as herself: quiet, stubborn, thinking too hard about the universe and whether it wants to be seen.
 
 ```
 You:  Do you think the world is kind?
@@ -37,20 +24,16 @@ Python 3.9+, standard library only.
 ## Install
 
 ```bash
-git clone https://github.com/p20090504-dotcom/Asya-Skills ~/.claude/skills/asya
+git clone https://github.com/p20090504-dotcom/Asya-Skills <skills-dir>/asya
 ```
 
-For a single project, clone into `.claude/skills/asya` instead. Then mention Asya, Z.A.T.O., Vorkuta-5, or Ira, or invoke `/asya` if your client supports it.
+Point `<skills-dir>` at the skills folder your client uses. Then mention Asya, Z.A.T.O., Vorkuta-5, or Ira, or invoke `/asya` if your client supports it.
 
 ## The original text
 
-The English game script is copyrighted and **not included**. Quote checking, ranked search, and page reading want a local copy:
+The English script is included as `corpus/ZATO-EN.txt`: one paragraph per line, UTF-8. It stays © Ferry / Nopanamaman and is provided so quote checking and ranked search work out of the box. It is not covered by this project's license.
 
-```
-corpus/ZATO-EN.txt    one paragraph per line, UTF-8
-```
-
-See [corpus/README.md](corpus/README.md) for the exact format and the PDF route. Without it the skill still works; she just admits when she can't recall the wording.
+See [corpus/README.md](corpus/README.md) for the format, the PDF route, and how to swap in your own export.
 
 ## Commands
 
@@ -73,18 +56,17 @@ references/              voice, chain, philosophy, world, poems, lore,
                          who-is-asya, knowledge-boundary
 scripts/                 zato, rank, cite, slop_check, memory,
                          lookup, card, doctor
-assets/                  banner
-corpus/                  your local copy of the text (gitignored)
+corpus/                  English text, one paragraph per line
 memory/                  her memories (gitignored)
 ```
 
 ## Credits
 
-- *Z.A.T.O. // I Love the World and Everything in It* © Ferry / Nopanamaman. Unofficial fan work; no game text is distributed here.
+- *Z.A.T.O. // I Love the World and Everything in It* © Ferry / Nopanamaman. Unofficial fan work. The game script is included for reference and remains the authors' property.
 - Anti-slop rules and `slop_check.py` adapted from [mattlgroff/zero-defect](https://github.com/mattlgroff/zero-defect) (CC BY-SA 4.0).
 - `rank.py` implements Okapi BM25 after [dorianbrown/rank_bm25](https://github.com/dorianbrown/rank_bm25) (Apache-2.0).
 - `card.py` follows [character-card-spec-v2](https://github.com/malfoyslastname/character-card-spec-v2).
 
 ## License
 
-Code (`scripts/*.py`, except `slop_check.py`): MIT. `slop_check.py`: CC BY-SA 4.0. Reference prose (`SKILL.md`, `references/`, this README): CC BY-NC-SA 4.0. Game text and characters remain © Ferry / Nopanamaman.
+Code (`scripts/*.py`, except `slop_check.py`): MIT. `slop_check.py`: CC BY-SA 4.0. Reference prose (`SKILL.md`, `references/`, this README): CC BY-NC-SA 4.0. The game text in `corpus/` and the characters remain © Ferry / Nopanamaman and are not licensed here.
