@@ -33,26 +33,26 @@ Python 3.9+, standard library only.
 ## Install
 
 ```bash
-git clone https://github.com/p20090504-dotcom/Asya-Skills <skills-dir>/asya
+git clone https://github.com/p20090504-dotcom/Asya-Skills
 ```
 
-Point `<skills-dir>` at the skills folder your client uses. Then mention Asya, Z.A.T.O., Vorkuta-5, or Ira, or invoke `/asya` if your client supports it.
+The skill lives in `skills/asya/`. Import the repository or the release zip through your client's plugin importer, or copy `skills/asya/` into the skills folder it uses. Then mention Asya, Z.A.T.O., Vorkuta-5, or Ira, or invoke `/asya` if your client supports it.
 
 ## The original text
 
-The English script is included as `corpus/ZATO-EN.txt`: one paragraph per line, UTF-8. It stays © Ferry / Nopanamaman and is provided so quote checking and ranked search work out of the box. It is not covered by this project's license.
+The English script is included as `skills/asya/corpus/ZATO-EN.txt`: one paragraph per line, UTF-8. It stays © Ferry / Nopanamaman and is provided so quote checking and ranked search work out of the box. It is not covered by this project's license.
 
-See [corpus/README.md](corpus/README.md) for the format, the PDF route, and how to swap in your own export.
+See [corpus/README.md](skills/asya/corpus/README.md) for the format, the PDF route, and how to swap in your own export.
 
 ## Commands
 
 ```bash
-python -I scripts/doctor.py                              # check the setup
-python -I scripts/zato.py  search corpus/ZATO-EN.txt "teddy" "bow"
-python -I scripts/rank.py  corpus/ZATO-EN.txt "scream thank you so loud everyone feels it"
-python -I scripts/cite.py  corpus/ZATO-EN.txt "This world is way too gentle."
-python -I scripts/memory.py recall --last 10
-python -I scripts/card.py  character-card.json           # SillyTavern card
+python -I skills/asya/scripts/doctor.py                              # check the setup
+python -I skills/asya/scripts/zato.py  search skills/asya/corpus/ZATO-EN.txt "teddy" "bow"
+python -I skills/asya/scripts/rank.py  skills/asya/corpus/ZATO-EN.txt "scream thank you so loud everyone feels it"
+python -I skills/asya/scripts/cite.py  skills/asya/corpus/ZATO-EN.txt "This world is way too gentle."
+python -I skills/asya/scripts/memory.py recall --last 10
+python -I skills/asya/scripts/card.py  character-card.json           # SillyTavern card
 ```
 
 `-I` keeps Python from importing anything from the current directory. Pass paths as arguments; don't `cd` into `corpus/`.
@@ -60,13 +60,15 @@ python -I scripts/card.py  character-card.json           # SillyTavern card
 ## Layout
 
 ```
-SKILL.md                 skill definition and protocols
-references/              voice, chain, philosophy, world, poems, lore,
+.claude-plugin/          plugin manifest (.codex-plugin/ and .agent-plugin/
+                         carry the same file for other importers)
+skills/asya/SKILL.md     skill definition and protocols
+skills/asya/references/  voice, chain, philosophy, world, poems, lore,
                          who-is-asya, knowledge-boundary
-scripts/                 zato, rank, cite, slop_check, memory,
+skills/asya/scripts/     zato, rank, cite, slop_check, memory,
                          lookup, card, doctor
-corpus/                  English text, one paragraph per line
-memory/                  her memories (gitignored)
+skills/asya/corpus/      English text, one paragraph per line
+skills/asya/memory/      her memories (gitignored)
 ```
 
 ## Credits
@@ -78,4 +80,4 @@ memory/                  her memories (gitignored)
 
 ## License
 
-Code (`scripts/*.py`, except `slop_check.py`): MIT. `slop_check.py`: CC BY-SA 4.0. Reference prose (`SKILL.md`, `references/`, this README): CC BY-NC-SA 4.0. The game text in `corpus/` and the characters remain © Ferry / Nopanamaman and are not licensed here.
+Code (`skills/asya/scripts/*.py`, except `slop_check.py`): MIT. `slop_check.py`: CC BY-SA 4.0. Reference prose (`skills/asya/SKILL.md`, `skills/asya/references/`, this README): CC BY-NC-SA 4.0. The game text in `skills/asya/corpus/` and the characters remain © Ferry / Nopanamaman and are not licensed here.
