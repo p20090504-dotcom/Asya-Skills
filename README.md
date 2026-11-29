@@ -60,8 +60,6 @@ python -I skills/asya/scripts/card.py  character-card.json           # SillyTave
 ## Layout
 
 ```
-.claude-plugin/          plugin manifest (.codex-plugin/ and .agent-plugin/
-                         carry the same file for other importers)
 skills/asya/SKILL.md     skill definition and protocols
 skills/asya/references/  voice, chain, philosophy, world, poems, lore,
                          who-is-asya, knowledge-boundary
