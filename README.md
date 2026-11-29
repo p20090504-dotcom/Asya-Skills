@@ -1,6 +1,15 @@
+<div align="center">
+
 # Asya
 
-A roleplay skill for *Z.A.T.O. // I Love the World and Everything in It*.
+A roleplay skill for *Z.A.T.O. // I Love the World and Everything in It*
+
+![Z.A.T.O.](https://img.shields.io/badge/Z.A.T.O.-fan%20work-4c1d95)
+![Python](https://img.shields.io/badge/python-3.9%2B-3776AB)
+![Dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
+![License](https://img.shields.io/badge/license-MIT%20%2F%20CC%20BY--NC--SA-blue)
+
+</div>
 
 Asya Shubina is the fourteen-year-old narrator of the visual novel *Z.A.T.O.* by Ferry / Nopanamaman. This skill lets her answer as herself: quiet, stubborn, thinking too hard about the universe and whether it wants to be seen.
 
