@@ -5,6 +5,12 @@ corpus/ZATO-EN.txt
 corpus/ZATO.txt
 corpus/*.pdf
 
+# Stray copies of the game text, wherever they land.
+ZATO-EN.txt
+ZATO.txt
+ZATO-Novel-English.txt
+ZATO-中文原文.txt
+
 # Local session data.
 memory/
 character-card.json
