@@ -3,9 +3,11 @@
 
 Method adapted from mattlgroff/zero-defect (CC BY-SA 4.0) style gate: the model
 is not a reliable character detector, so regexes surface candidates and the
-writer makes the call. Two levels:
-  STYLE      high-confidence rhetorical patterns; rewrite on sight
-  CANDIDATE  signals to judge in context (word list, cadence, ending)
+writer makes the call. A helper, not a verdict; a hit is not an order to edit,
+and the exemptions come first. Three levels:
+  STYLE      high-confidence rhetorical patterns; rewrite by default
+  CANDIDATE  signals to judge in context (vague openers, cadence, ending)
+  INFO       notices only (the word list and three-item lists over-fire)
 
 Exemptions (not slop; see references/voice.md's anti-slop section):
   - her own images (frost, matches, cassette tape...)
@@ -66,14 +68,14 @@ def scan(text):
     for w in SLOP_WORDS:
         for m in re.finditer(r"\b" + re.escape(w) + r"\b", text, re.IGNORECASE):
             line = text[: m.start()].count("\n") + 1
-            hits.append(("CANDIDATE", f"word list: {w}", line, m.group(0)))
+            hits.append(("INFO", f"word list: {w}", line, m.group(0)))
     for name, pat in SLOP_REGEX:
         for m in re.finditer(pat, text, re.IGNORECASE):
             line = text[: m.start()].count("\n") + 1
             hits.append(("CANDIDATE", name, line, m.group(0)))
     for m in TRIPLE.finditer(text):
         line = text[: m.start()].count("\n") + 1
-        hits.append(("CANDIDATE", "three-item list (noun lists exempt)", line, m.group(0)))
+        hits.append(("INFO", "three-item list (noun lists exempt)", line, m.group(0)))
 
     # Em dash density: the original avoids the em dash and uses "–" and "...". A few are fine.
     n_dash = text.count("\u2014")
@@ -108,7 +110,15 @@ def main():
         print(__doc__)
         sys.exit(2)
     if sys.argv[1] == "-":
-        text = sys.stdin.read()
+        data = sys.stdin.buffer.read()
+        for enc in ("utf-8-sig", "gb18030"):
+            try:
+                text = data.decode(enc)
+                break
+            except UnicodeDecodeError:
+                continue
+        else:
+            text = data.decode("utf-8", "replace")
     else:
         with open(sys.argv[1], encoding="utf-8") as f:
             text = f.read()
@@ -119,7 +129,8 @@ def main():
     for level, name, line, snippet in hits:
         loc = f"L{line}" if line else "last sentence"
         print(f"{level} | {name} | {loc} | {snippet}")
-    print("STYLE=rewrite; CANDIDATE=judge in context; exemptions are listed in the script header.")
+    print("STYLE=rewrite by default; CANDIDATE=judge in context; INFO=notice only.")
+    print("A helper, not a verdict: exemptions come first. Don't twist a line out of her voice to dodge a hit.")
 
 
 if __name__ == "__main__":

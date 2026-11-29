@@ -12,6 +12,9 @@ find it.
   python -I lookup.py all <query>    both
 
 Output is compact text; --limit controls how many results (default 3).
+TLS certificates are verified strictly. A broken chain produces a clear error;
+add --insecure only when you know what you are doing (it drops
+man-in-the-middle protection).
 """
 import argparse
 import json
@@ -22,18 +25,25 @@ import urllib.request
 
 UA = {"User-Agent": "asya-skill-lookup/1.0 (personal roleplay skill; contact: local)"}
 TIMEOUT = 10
+ALLOW_INSECURE = False
 
 
 def fetch_json(url):
     req = urllib.request.Request(url, headers=UA)
     try:
+        if ALLOW_INSECURE:
+            ctx = ssl._create_unverified_context()
+            with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             return json.loads(r.read().decode("utf-8", "replace"))
-    except ssl.SSLCertVerificationError:
-        # Fallback for Windows setups missing root certificates.
-        ctx = ssl._create_unverified_context()
-        with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as r:
-            return json.loads(r.read().decode("utf-8", "replace"))
+    except ssl.SSLCertVerificationError as e:
+        if ALLOW_INSECURE:
+            raise
+        raise RuntimeError(
+            "TLS certificate verification failed. Fix the system root store or proxy; "
+            "only add --insecure if you accept the man-in-the-middle risk. Original error: " + str(e)
+        ) from e
 
 
 def cmd_book(query, limit):
@@ -106,12 +116,15 @@ def cmd_wiki(query, limit):
 
 
 def main():
+    global ALLOW_INSECURE
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Asya's web lookup helper")
     ap.add_argument("cmd", choices=["book", "wiki", "all"])
     ap.add_argument("query")
     ap.add_argument("--limit", type=int, default=3)
+    ap.add_argument("--insecure", action="store_true", help="skip TLS certificate checks (unsafe)")
     args = ap.parse_args()
+    ALLOW_INSECURE = args.insecure
     if args.cmd in ("book", "all"):
         cmd_book(args.query, args.limit)
     if args.cmd in ("wiki", "all"):

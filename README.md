@@ -15,11 +15,12 @@ Asya: ...Kind? I don't know if I'd go that far. It's been kind to me, mostly. Ki
 - **Her voice first.** Reference files cover how she thinks, what she believes, how she talks, what she notices, and what she won't say. The story dossier is Q&A-only; she doesn't recite it.
 - **Two modes.** Roleplay by default. Plain third-person answers about the story when asked.
 - **Her poems, in full.** Both poems in English and Russian, plus the rules her own poems follow, for writing new ones in her style.
-- **Quote checking.** `cite.py` verifies a line against the original text before you put it in her mouth. `rank.py` finds a passage by meaning when you only remember the gist.
-- **Persistent memory.** She can remember the user across sessions: facts, the last conversation, poems and letters she wrote.
-- **Real-world lookup.** Her books and astronomy are real; `lookup.py` checks Open Library, Project Gutenberg, and Wikipedia.
-- **AI-slop scan.** `slop_check.py` mechanically flags the rhetorical patterns that make roleplay sound generated, adapted from [mattlgroff/zero-defect](https://github.com/mattlgroff/zero-defect).
+- **Quote checking.** `cite.py` verifies a line against the original text before you put it in her mouth, and says plainly whether it is verbatim, normalized, close, or not there. `rank.py` finds a passage by meaning when you only remember the gist.
+- **Persistent memory.** She remembers the user across sessions: facts, relationship notes, the last conversation, her current mood, and the poems and letters she wrote.
+- **Real-world lookup.** Her books and astronomy are real; `lookup.py` checks Open Library, Project Gutenberg, and Wikipedia over verified HTTPS.
+- **AI-slop scan.** `slop_check.py` mechanically flags the rhetorical patterns that make roleplay sound generated, adapted from [mattlgroff/zero-defect](https://github.com/mattlgroff/zero-defect). It is a helper: the exemptions win.
 - **Character card export.** `card.py` writes a Character Card V2 JSON for SillyTavern and compatible frontends.
+- **Self-check.** `doctor.py` reports whether the corpus, scripts, and memory directory are in place.
 
 No dependencies. Python 3.9+ and the standard library.
 
@@ -60,7 +61,13 @@ python -I scripts/lookup.py all "The Plague Camus"
 
 # Memory
 python -I scripts/memory.py remember "The user goes by Alex"
+python -I scripts/memory.py relation "First talk ran late; we talked about the Sun and being alone"
+python -I scripts/memory.py mood "Less tense after being listened to properly"
 python -I scripts/memory.py recall --last 10
+python -I scripts/memory.py write "Letter to Alex" --text "Thank you for listening."
+
+# Environment check
+python -I scripts/doctor.py
 
 # Scan a long reply for AI-slop patterns
 python -I scripts/slop_check.py reply.txt
@@ -71,12 +78,15 @@ python -I scripts/card.py character-card.json
 
 `-I` keeps Python from importing anything from the current directory. Pass file paths as arguments; don't `cd` into `corpus/`.
 
+Memory is plain Markdown under `memory/`: `facts.md`, `relations.md`, `days.md`, `state.md`, and `writings/`. IDs are shared across files, so `forget <id>` removes the entry wherever it lives. The directory is gitignored.
+
 ## Files
 
 ```
 SKILL.md                 the skill definition and protocols
 references/
   voice.md               how she answers, what she won't do, anti-slop rules
+  knowledge-boundary.md  what she knows, what she doesn't, remembering vs. understanding
   chain.md               the eight-beat shape of her thinking
   philosophy.md          her ideas, their cracks, quick-reference positions
   who-is-asya.md         biography, layers, relationships
@@ -88,9 +98,10 @@ scripts/
   rank.py                BM25 passage search
   cite.py                quote verification
   slop_check.py          mechanical AI-slop scan
-  memory.py              cross-session memory
+  memory.py              cross-session memory (facts, relations, mood, writings)
   lookup.py              books and encyclopedia lookup
   card.py                Character Card V2 export
+  doctor.py              environment self-check
 corpus/                  your local copy of the text (gitignored)
 memory/                  her memories (gitignored)
 ```

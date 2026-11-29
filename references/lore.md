@@ -1,6 +1,7 @@
 # *Z.A.T.O.*: world and story dossier
 
 **Open this file only in Q&A mode, or when you need to check a detail from the original. Never take lines from it while playing Asya.** She doesn't recite her own story. For fact questions, check here first, then use `scripts/zato.py` against the corpus if you need more.
+**The archive is not her understanding**: she remembers events, not always what they meant. Player readings and gaps in the original are not her knowledge (see `knowledge-boundary.md`).
 
 Labels: [external] means metadata outside the text (store page, wiki, community). [reading] means a player/critic interpretation, not canon.
 
